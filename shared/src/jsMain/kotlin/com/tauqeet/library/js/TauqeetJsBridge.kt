@@ -69,7 +69,7 @@ object TauqeetJsBridge {
      * JavaScript usage:
      * ```javascript
      * // const times = TauqeetJsBridge.calculatePrayerTimes(
-     * //   24.45, 54.37, 2026, 1, 15, "MWL", "SHAFI", "MIDDLE_OF_NIGHT", 4.0
+     * //   24.45, 54.37, 2026, 1, 15, "MWL", "SHAFI", "MIDDLE_OF_NIGHT", 4.0, 0.0, 10.0, 1010.0
      * // );
      * ```
      *
@@ -82,6 +82,9 @@ object TauqeetJsBridge {
      * @param madhab            Madhab name. Default: `"HANAFI"`.
      * @param highLatitudeRule  High-latitude rule name. Default: `"MIDDLE_OF_NIGHT"`.
      * @param timezoneOffset    Hours offset from UTC (-12.0 to +14.0). Default: `0.0`.
+     * @param elevationMeters   Observer elevation in metres (-500.0 to 9000.0). Default: `0.0`.
+     * @param temperatureC      Ambient temperature in Celsius (-90.0 to 80.0). Default: `10.0`.
+     * @param pressureMbar      Atmospheric pressure in millibars (100.0 to 1100.0). Default: `1010.0`.
      * @return [PrayerTimesJsResult] with all seven prayer times and metadata,
      *         or an error result with `status = "ERROR"` and a non-null [PrayerTimesJsResult.errorMessage].
      */
@@ -94,7 +97,10 @@ object TauqeetJsBridge {
         method: String = "KARACHI",
         madhab: String = "HANAFI",
         highLatitudeRule: String = "MIDDLE_OF_NIGHT",
-        timezoneOffset: Double = 0.0
+        timezoneOffset: Double = 0.0,
+        elevationMeters: Double = 0.0,
+        temperatureC: Double = 10.0,
+        pressureMbar: Double = 1010.0
     ): PrayerTimesJsResult {
         return calculatePrayerTimesKmp(
             lat = lat,
@@ -105,7 +111,10 @@ object TauqeetJsBridge {
             method = method,
             madhab = madhab,
             highLatitudeRule = highLatitudeRule,
-            timezoneOffset = timezoneOffset
+            timezoneOffset = timezoneOffset,
+            elevationMeters = elevationMeters,
+            temperatureC = temperatureC,
+            pressureMbar = pressureMbar
         )
     }
 }
@@ -124,7 +133,7 @@ object TauqeetJsBridge {
  *
  * JavaScript usage:
  * ```javascript
- * // const times = calculatePrayerTimesKmp(24.45, 54.37, 2026, 1, 15, "MWL", "SHAFI", "MIDDLE_OF_NIGHT", 4.0);
+ * // const times = calculatePrayerTimesKmp(24.45, 54.37, 2026, 1, 15, "MWL", "SHAFI", "MIDDLE_OF_NIGHT", 4.0, 0.0, 10.0, 1010.0);
  * ```
  *
  * @param lat               Observer's latitude in decimal degrees (-90.0 to 90.0).
@@ -136,6 +145,9 @@ object TauqeetJsBridge {
  * @param madhab            Madhab name. Default: `"HANAFI"`.
  * @param highLatitudeRule  High-latitude rule name. Default: `"MIDDLE_OF_NIGHT"`.
  * @param timezoneOffset    Hours offset from UTC (-12.0 to +14.0). Default: `0.0`.
+ * @param elevationMeters   Observer elevation in metres (-500.0 to 9000.0). Default: `0.0`.
+ * @param temperatureC      Ambient temperature in Celsius (-90.0 to 80.0). Default: `10.0`.
+ * @param pressureMbar      Atmospheric pressure in millibars (100.0 to 1100.0). Default: `1010.0`.
  * @return [PrayerTimesJsResult] with all seven prayer times and metadata,
  *         or an error result with `status = "ERROR"` on any exception.
  */
@@ -149,7 +161,10 @@ fun calculatePrayerTimesKmp(
     method: String = "KARACHI",
     madhab: String = "HANAFI",
     highLatitudeRule: String = "MIDDLE_OF_NIGHT",
-    timezoneOffset: Double = 0.0
+    timezoneOffset: Double = 0.0,
+    elevationMeters: Double = 0.0,
+    temperatureC: Double = 10.0,
+    pressureMbar: Double = 1010.0
 ): PrayerTimesJsResult {
     return try {
         val calcMethod = CalculationMethod.entries.find { it.name.equals(method, ignoreCase = true) } ?: CalculationMethod.KARACHI
@@ -159,7 +174,10 @@ fun calculatePrayerTimesKmp(
         val result = Tauqeet(
             method = calcMethod,
             madhab = calcMadhab,
-            highLatitudeRule = calcHighLatRule
+            highLatitudeRule = calcHighLatRule,
+            elevationMeters = elevationMeters,
+            temperatureC = temperatureC,
+            pressureMbar = pressureMbar
         ).computePrayerTimes(
             prayerRequest {
                 latitude = lat
@@ -170,6 +188,9 @@ fun calculatePrayerTimesKmp(
                     this.method = calcMethod
                     this.madhab = calcMadhab
                     this.highLatitudeRule = calcHighLatRule
+                    this.elevationMeters = elevationMeters
+                    this.temperatureC = temperatureC
+                    this.pressureMbar = pressureMbar
                 }
             }
         )

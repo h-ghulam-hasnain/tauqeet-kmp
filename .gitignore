@@ -10,6 +10,7 @@
 /.idea/caches
 .DS_Store
 .vscode/
+js-testing-with-ui/
 
 # Local files
 user.txt
