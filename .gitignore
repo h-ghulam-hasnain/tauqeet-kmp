@@ -66,3 +66,4 @@ package-lock.json
 *.kotlin_metadata
 *.kotlin_builtins
 *.kotlin_sourceshared/kmp_results.json
+/docs/comparison/

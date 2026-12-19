@@ -6,13 +6,14 @@ plugins {
     id("com.vanniktech.maven.publish") version "0.28.0"
     id("org.jetbrains.dokka") version "2.0.0"
     kotlin("npm-publish") version "3.7.0"
-    id("signing")
 }
 
-group = "io.github.h-ghulam-hasnain"
-version = "0.2.2"
+group = property("TAUQEET_GROUP").toString()
+version = property("TAUQEET_VERSION").toString()
 
 kotlin {
+    explicitApi()
+
     jvm {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
@@ -40,19 +41,12 @@ kotlin {
         }
         binaries.library()
         generateTypeScriptDefinitions()
-        compilations["main"].packageJson {
-            customField("name", "tauqeet")
-            customField("version", "0.2.2")
-            customField("description", "A high-precision Islamic prayer times and Qibla calculation library.")
-            customField("repository", mapOf("type" to "git", "url" to "https://github.com/h-ghulam-hasnain/tauqeet-kmp.git"))
-            customField("license", "MIT")
-        }
     }
 
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
+                api("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
             }
@@ -62,14 +56,12 @@ kotlin {
                 implementation(kotlin("test"))
             }
         }
+        val jsTest by getting {
+            dependencies {
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
+            }
+        }
     }
-}
-
-signing {
-    useInMemoryPgpKeys(
-        System.getenv("GPG_SIGNING_KEY"),
-        System.getenv("GPG_SIGNING_PASSWORD")
-    )
 }
 
 mavenPublishing {
@@ -79,12 +71,17 @@ mavenPublishing {
     ))
 
     publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
-    signAllPublications()
+    val hasSigningKey = project.findProperty("signingInMemoryKey") != null ||
+        project.findProperty("signing.keyId") != null ||
+        !System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey").isNullOrBlank()
+    if (hasSigningKey) {
+        signAllPublications()
+    }
 
     coordinates(
-        groupId = "io.github.h-ghulam-hasnain",
+        groupId = project.group.toString(),
         artifactId = "tauqeet-kmp",
-        version = "0.2.2"
+        version = project.version.toString()
     )
 
     pom {
@@ -126,8 +123,8 @@ npmPublish {
     }
     packages {
         named("js") {
-            version = "0.2.2"
-            packageName = "tauqeet-kmp"
+            version = project.version.toString()
+            packageName = "@h-ghulam-hasnain/tauqeet-kmp"
             readme = file("../README.md")
             packageJson {
                 license = "MIT"
@@ -136,6 +133,28 @@ npmPublish {
                 repository {
                     type = "git"
                     url = "git+https://github.com/h-ghulam-hasnain/tauqeet-kmp.git"
+                }
+                bugs {
+                    url = "https://github.com/h-ghulam-hasnain/tauqeet-kmp/issues"
+                }
+                files.addAll(
+                    listOf(
+                        "*.js",
+                        "*.js.map",
+                        "*.d.ts",
+                        "README.md"
+                    )
+                )
+                "sideEffects" by false
+                "exports" by mapOf(
+                    "." to mapOf(
+                        "types" to "./tauqeet-kmp-shared.d.ts",
+                        "default" to "./tauqeet-kmp-shared.js"
+                    )
+                )
+                publishConfig {
+                    registry = "https://registry.npmjs.org/"
+                    access = "public"
                 }
             }
         }
