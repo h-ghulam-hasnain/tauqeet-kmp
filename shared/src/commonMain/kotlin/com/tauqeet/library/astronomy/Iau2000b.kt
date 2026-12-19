@@ -4,14 +4,14 @@ import com.tauqeet.library.time.timeArguments
 import kotlin.math.cos
 import kotlin.math.sin
 
-class NutationResult(
+internal class NutationResult(
     val deltaPsi: Double,
     val deltaEps: Double,
     val eps0: Double,
     val eps: Double
 )
 
-fun computeNutation(j: Double, ut: Double, deltaT: Double): NutationResult {
+internal fun computeNutation(j: Double, ut: Double, deltaT: Double): NutationResult {
     val timeArgs = timeArguments(j, ut, deltaT)
     val T = timeArgs.te
 

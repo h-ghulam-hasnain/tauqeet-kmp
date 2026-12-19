@@ -3,7 +3,7 @@ package com.tauqeet.library.internal
 import kotlin.math.PI
 import kotlin.math.cos
 
-fun linearInterpolation(
+internal fun linearInterpolation(
     x0: Double,
     y0: Double,
     x1: Double,
@@ -19,7 +19,7 @@ fun linearInterpolation(
 /**
  * Chebyshev polynomial interpolator using Clenshaw's recurrence for evaluation.
  */
-class ChebyshevInterpolator(
+internal class ChebyshevInterpolator(
     private val a: Double,
     private val b: Double,
     samples: DoubleArray

@@ -10,7 +10,7 @@ import com.tauqeet.library.internal.tand
 import com.tauqeet.library.time.TimeArgument
 import com.tauqeet.library.time.timeArguments
 
-class SolarPositionResult(
+internal class SolarPositionResult(
     val declination: Double,
     val equationOfTime: Double,
     val semidiameter: Double,
@@ -22,7 +22,7 @@ class SolarPositionResult(
  * Internal solar ephemeris engine.
  * Computes strictly the high-precision DEC, EoT, SD, and HP parameters.
  */
-class SolarEphemeris(
+internal class SolarEphemeris(
     val j: Double,
     val ut: Double,
     val deltaT: Double
@@ -100,7 +100,7 @@ class SolarEphemeris(
     }
 }
 
-fun computeSolarPosition(j: Double, ut: Double, deltaT: Double): SolarPositionResult {
+internal fun computeSolarPosition(j: Double, ut: Double, deltaT: Double): SolarPositionResult {
     val engine = SolarEphemeris(j, ut, deltaT)
     return SolarPositionResult(
         declination = engine.declination,

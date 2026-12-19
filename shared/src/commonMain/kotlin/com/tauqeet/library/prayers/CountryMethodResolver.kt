@@ -1,7 +1,7 @@
 package com.tauqeet.library.prayers
 
-object CountryMethodResolver {
-    fun resolve(countryCode: String?): CalculationMethod {
+public object CountryMethodResolver {
+    public fun resolve(countryCode: String?): CalculationMethod {
         if (countryCode == null || countryCode.trim().isEmpty()) return CalculationMethod.MWL
         return when (countryCode.trim().uppercase()) {
             "PK", "IN", "BD", "AF" -> CalculationMethod.KARACHI

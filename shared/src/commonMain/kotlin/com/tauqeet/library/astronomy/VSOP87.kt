@@ -9,7 +9,7 @@ import kotlin.math.cos
  *
  * ⚠️ **Not part of the stable public API.** Will be made `internal` in 0.3.0.
  */
-class EarthHeliocentricState(
+internal class EarthHeliocentricState(
     val longitude: Double,
     val latitude: Double,
     val radius: Double
@@ -32,7 +32,7 @@ class EarthHeliocentricState(
  * @param C    Frequency coefficients array.
  * @return     Kahan-compensated sum of `A[i] * cos(B[i] + tau * C[i])` over all `i`.
  */
-fun seriesSum(tau: Double, A: DoubleArray, B: DoubleArray, C: DoubleArray): Double {
+internal fun seriesSum(tau: Double, A: DoubleArray, B: DoubleArray, C: DoubleArray): Double {
     var sum1 = 0.0
     var cComp1 = 0.0
     var sum2 = 0.0
@@ -92,7 +92,7 @@ private fun sumSeriesParallel(series: ParallelSeries, tau: Double): Double {
  * @return [EarthHeliocentricState] containing ecliptic longitude (radians),
  *         latitude (radians), and radius vector (AU).
  */
-fun computeEarthHeliocentricState(tau: Double): EarthHeliocentricState {
+internal fun computeEarthHeliocentricState(tau: Double): EarthHeliocentricState {
     val sumL0 = sumSeriesParallel(L0, tau)
     val sumL1 = sumSeriesParallel(L1, tau)
     val sumL2 = sumSeriesParallel(L2, tau)

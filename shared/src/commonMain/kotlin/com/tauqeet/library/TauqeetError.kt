@@ -16,7 +16,7 @@ package com.tauqeet.library
  *                                     times cannot be resolved even after applying the configured
  *                                     [HighLatitudeRule][com.tauqeet.library.prayers.HighLatitudeRule].
  */
-enum class TauqeetErrorCode {
+public enum class TauqeetErrorCode {
     INVALID_LATITUDE,
     INVALID_LONGITUDE,
     INVALID_DATE,
@@ -49,8 +49,8 @@ enum class TauqeetErrorCode {
  * @param message    Human-readable description of what was invalid and what the valid range is.
  * @param cause      Optional upstream throwable if this exception wraps another error.
  */
-open class TauqeetException(
-    val errorCode: TauqeetErrorCode,
+public open class TauqeetException(
+    public val errorCode: TauqeetErrorCode,
     message: String,
     cause: Throwable? = null
 ) : IllegalArgumentException(message, cause)
@@ -71,9 +71,9 @@ open class TauqeetException(
  * Helper accessors [isSuccess], [isFailure], [getOrNull], and [exceptionOrNull] are also available
  * for cases where exhaustive matching is not needed.
  */
-sealed interface SafeResult<out T> {
+public sealed interface SafeResult<out T> {
     /** Represents a successful computation. Contains the result [data]. */
-    data class Success<out T>(val data: T) : SafeResult<T>
+    public data class Success<out T>(public val data: T) : SafeResult<T>
 
     /**
      * Represents a validation failure. Contains the structured [errorCode], a human-readable
@@ -83,21 +83,21 @@ sealed interface SafeResult<out T> {
      * @property message    Human-readable description of the validation error.
      * @property cause      The underlying [TauqeetException], if available.
      */
-    data class Failure(
-        val errorCode: TauqeetErrorCode,
-        val message: String,
-        val cause: Throwable? = null
+    public data class Failure(
+        public val errorCode: TauqeetErrorCode,
+        public val message: String,
+        public val cause: Throwable? = null
     ) : SafeResult<Nothing>
 
     /** `true` if this result is a [Success]. */
-    val isSuccess: Boolean get() = this is Success
+    public val isSuccess: Boolean get() = this is Success
 
     /** `true` if this result is a [Failure]. */
-    val isFailure: Boolean get() = this is Failure
+    public val isFailure: Boolean get() = this is Failure
 
     /** Returns the [Success.data] value, or `null` if this is a [Failure]. */
-    fun getOrNull(): T? = (this as? Success)?.data
+    public fun getOrNull(): T? = (this as? Success)?.data
 
     /** Reconstructs a [TauqeetException] from a [Failure], or returns `null` for a [Success]. */
-    fun exceptionOrNull(): Throwable? = (this as? Failure)?.let { TauqeetException(it.errorCode, it.message, it.cause) }
+    public fun exceptionOrNull(): Throwable? = (this as? Failure)?.let { TauqeetException(it.errorCode, it.message, it.cause) }
 }

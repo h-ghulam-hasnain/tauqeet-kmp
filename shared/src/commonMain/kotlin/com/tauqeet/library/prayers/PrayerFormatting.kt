@@ -5,18 +5,18 @@ import com.tauqeet.library.toTimeStringShort
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class NextPrayerInfo(
-    val name: String,
-    val timestampMs: Long,
-    val timeRemainingMs: Long,
-    val minutesUntil: Long,
-    val formattedRemaining: String
+public data class NextPrayerInfo(
+    public val name: String,
+    public val timestampMs: Long,
+    public val timeRemainingMs: Long,
+    public val minutesUntil: Long,
+    public val formattedRemaining: String
 )
 
 /**
  * Formats a prayer time (in ms since midnight) into a time string.
  */
-fun Long.formatTime(pattern: String = "HH:mm"): String {
+public fun Long.formatTime(pattern: String = "HH:mm"): String {
     val totalSeconds = (this / 1000.0).let { if (it < 0) 0.0 else it }.toLong()
     val normalizedSeconds = ((totalSeconds % 86400) + 86400) % 86400
     val hours24 = (normalizedSeconds / 3600).toInt()
@@ -39,7 +39,7 @@ fun Long.formatTime(pattern: String = "HH:mm"): String {
 /**
  * Formats all calculated prayer times in [PrayerTimesResult] into a map of prayer name -> formatted string.
  */
-fun PrayerTimesResult.format(pattern: String = "HH:mm"): Map<String, String?> {
+public fun PrayerTimesResult.format(pattern: String = "HH:mm"): Map<String, String?> {
     return mapOf(
         "fajr" to fajr?.formatTime(pattern),
         "sunrise" to sunrise?.formatTime(pattern),
@@ -54,7 +54,7 @@ fun PrayerTimesResult.format(pattern: String = "HH:mm"): Map<String, String?> {
 /**
  * Identifies the upcoming next prayer from a [PrayerTimesResult] given [nowMs] (ms since midnight).
  */
-fun PrayerTimesResult.getNextPrayer(nowMs: Long): NextPrayerInfo? {
+public fun PrayerTimesResult.getNextPrayer(nowMs: Long): NextPrayerInfo? {
     val msInDay = 86400000L
     val normalizedNow = ((nowMs % msInDay) + msInDay) % msInDay
 
@@ -107,6 +107,6 @@ fun PrayerTimesResult.getNextPrayer(nowMs: Long): NextPrayerInfo? {
 /**
  * Calculates remaining time until the next prayer.
  */
-fun PrayerTimesResult.getTimeRemaining(nowMs: Long): NextPrayerInfo? {
+public fun PrayerTimesResult.getTimeRemaining(nowMs: Long): NextPrayerInfo? {
     return getNextPrayer(nowMs)
 }

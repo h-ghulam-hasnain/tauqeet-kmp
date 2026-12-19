@@ -9,7 +9,7 @@ import kotlin.math.abs
  * Calculates the astronomical atmospheric refraction correction using Bennett's Formula (1982).
  * Returns the refraction correction in degrees.
  */
-fun getRefractionDegrees(
+internal fun getRefractionDegrees(
     apparentAltitudeDeg: Double,
     temperatureC: Double = 10.0,
     pressureMbar: Double = 1010.0
@@ -34,7 +34,7 @@ fun getRefractionDegrees(
 /**
  * Computes the horizon dip angle in degrees based on height above sea level.
  */
-fun computeDipAngle(elevationMeters: Double): Double {
+internal fun computeDipAngle(elevationMeters: Double): Double {
     if (elevationMeters <= 0.0) return 0.0
     return 0.02933333 * sqrt(elevationMeters)
 }

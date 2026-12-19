@@ -7,7 +7,7 @@ package com.tauqeet.library.prayers
  * Apply via [com.tauqeet.library.Tauqeet] constructor or the `calculation { highLatitudeRule = … }`
  * block inside `prayerRequest { }`.
  */
-enum class HighLatitudeRule {
+public enum class HighLatitudeRule {
     /** Fajr and Isha are set at the midpoint between Dhuhr and the following/preceding midnight. */
     MIDDLE_OF_NIGHT,
 

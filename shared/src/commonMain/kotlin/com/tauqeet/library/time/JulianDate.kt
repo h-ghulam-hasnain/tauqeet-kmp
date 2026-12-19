@@ -4,13 +4,13 @@ import kotlin.math.floor
 import kotlin.math.round
 import kotlin.math.truncate
 
-class JulianDateComponents(
+internal class JulianDateComponents(
     val year: Int,
     val month: Int,
     val day: Double
 )
 
-class TimeArgument(
+internal class TimeArgument(
     val jd: Double,
     val jde: Double,
     val t: Double,
@@ -18,7 +18,7 @@ class TimeArgument(
     val tau: Double
 )
 
-class TimeParts(
+internal class TimeParts(
     val hour: Int,
     val minute: Int,
     val second: Int
@@ -27,7 +27,7 @@ class TimeParts(
 /**
  * Converts a standard Gregorian calendar date to a Julian Day number.
  */
-fun dateToJulianDay(year: Int, month: Int, day: Double): Double {
+internal fun dateToJulianDay(year: Int, month: Int, day: Double): Double {
     var y = year
     var m = month
     if (m <= 2) {
@@ -50,7 +50,7 @@ fun dateToJulianDay(year: Int, month: Int, day: Double): Double {
 /**
  * Converts a Julian Day number back into its Gregorian calendar components.
  */
-fun julianDayToDate(jd: Double): JulianDateComponents {
+internal fun julianDayToDate(jd: Double): JulianDateComponents {
     val z = truncate(jd + 0.5)
     val f = jd + 0.5 - z
     val a = if (z < 2299161.0) {
@@ -72,7 +72,7 @@ fun julianDayToDate(jd: Double): JulianDateComponents {
 /**
  * Computes standard time arguments used extensively in astronomical ephemeris equations.
  */
-fun timeArguments(j: Double, ut: Double, deltaT: Double): TimeArgument {
+internal fun timeArguments(j: Double, ut: Double, deltaT: Double): TimeArgument {
     val jd = j + ut / 24.0
     val jde = jd + deltaT / 86400.0
     val t = (jd - 2451545.0) / 36525.0
@@ -84,7 +84,7 @@ fun timeArguments(j: Double, ut: Double, deltaT: Double): TimeArgument {
 /**
  * Normalizes a Universal Time value to ensure it falls within 0 to 24 hours.
  */
-fun normalizeTime(j: Double, ut: Double): Pair<Double, Double> {
+internal fun normalizeTime(j: Double, ut: Double): Pair<Double, Double> {
     var resultJ = j
     var resultUt = ut
     while (resultUt < 0.0) {
@@ -101,7 +101,7 @@ fun normalizeTime(j: Double, ut: Double): Pair<Double, Double> {
 /**
  * Normalizes an angle representing a meridian or longitude to the range [-180, 180].
  */
-fun normalizeMeridianAngle(angle: Double): Double {
+internal fun normalizeMeridianAngle(angle: Double): Double {
     val normalized = angle % 360.0
     if (normalized > 180.0) {
         return normalized - 360.0
@@ -115,7 +115,7 @@ fun normalizeMeridianAngle(angle: Double): Double {
 /**
  * Splits a fractional time value into its integer components.
  */
-fun asTimeParts(value: Double): TimeParts {
+internal fun asTimeParts(value: Double): TimeParts {
     var hour = truncate(value).toInt()
     var minute = truncate(60.0 * (value - hour)).toInt()
     var second = round(3600.0 * (value - hour - minute / 60.0)).toInt()

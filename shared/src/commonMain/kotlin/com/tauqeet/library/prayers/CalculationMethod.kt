@@ -13,13 +13,13 @@ package com.tauqeet.library.prayers
  * @property maghribInterval   Fixed interval in minutes after Sunset for Maghrib (overrides [maghribAngle] when > 0).
  * @property methodAdjustment  Global minute adjustment applied to all computed times.
  */
-data class CalculationMethodParameters(
-    val fajrAngle: Double,
-    val ishaAngle: Double,
-    val ishaInterval: Int = 0,
-    val maghribAngle: Double = 0.0,
-    val maghribInterval: Int = 0,
-    val methodAdjustment: Int = 0
+public data class CalculationMethodParameters(
+    public val fajrAngle: Double,
+    public val ishaAngle: Double,
+    public val ishaInterval: Int = 0,
+    public val maghribAngle: Double = 0.0,
+    public val maghribInterval: Int = 0,
+    public val methodAdjustment: Int = 0
 )
 
 /**
@@ -33,7 +33,7 @@ data class CalculationMethodParameters(
  *
  * @property params  The [CalculationMethodParameters] (angles and intervals) for this authority.
  */
-enum class CalculationMethod(val params: CalculationMethodParameters) {
+public enum class CalculationMethod(public val params: CalculationMethodParameters) {
     /** Muslim World League — Fajr 18°, Isha 17°. Widely used in Europe, Far East, and parts of America. */
     MWL(CalculationMethodParameters(fajrAngle = 18.0, ishaAngle = 17.0)),
 
@@ -117,7 +117,7 @@ enum class CalculationMethod(val params: CalculationMethodParameters) {
  *                         shadow length at which Asr begins. `1` = Shafi/Maliki/Hanbali/Jaafari;
  *                         `2` = Hanafi.
  */
-enum class Madhab(val shadowFactor: Int) {
+public enum class Madhab(public val shadowFactor: Int) {
     /** Shafi'i school (shadow factor 1). Also applies to Maliki, Hanbali, and Jaafari rulings. */
     SHAFI(1),
 

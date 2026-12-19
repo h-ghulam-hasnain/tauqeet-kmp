@@ -7,7 +7,7 @@ import kotlin.math.roundToInt
  * Converts a decimal degree value into a human-readable DMS (Degrees, Minutes, Seconds) string.
  * Example: 23.44.toDMS() -> "23° 26' 24\""
  */
-fun Double.toDMS(): String {
+internal fun Double.toDMS(): String {
     val d = abs(this)
     val degrees = d.toInt()
     val minutesDouble = (d - degrees) * 60

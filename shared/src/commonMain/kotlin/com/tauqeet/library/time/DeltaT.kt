@@ -6,7 +6,7 @@ import kotlin.math.floor
 import kotlin.math.pow
 
 @Throws(TauqeetException::class)
-fun calculateDeltaT(year: Double): Double {
+internal fun calculateDeltaT(year: Double): Double {
     if (year < -2000.0 || year > 3000.0) {
         throw TauqeetException(TauqeetErrorCode.INVALID_DATE, "Year out of range. Astronomical models are only valid between years -2000 and 3000.")
     }

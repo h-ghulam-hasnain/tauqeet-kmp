@@ -3,12 +3,12 @@ package com.tauqeet.library.time
 import com.tauqeet.library.internal.cosd
 import com.tauqeet.library.internal.normalizeDegrees
 
-class SiderealTimeResult(
+internal class SiderealTimeResult(
     val gmst: Double,
     val gast: Double
 )
 
-fun computeSiderealTime(
+internal fun computeSiderealTime(
     jd: Double,
     t: Double,
     deltaPsi: Double,

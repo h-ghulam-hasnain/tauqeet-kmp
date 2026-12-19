@@ -4,9 +4,9 @@ import com.tauqeet.library.internal.calculateVincentyInverse
 import com.tauqeet.library.internal.sphericalLawOfCosinesBearing
 import com.tauqeet.library.internal.haversineDistance
 
-data class QiblaResult(
-    val bearing: Double,
-    val distanceKm: Double
+public data class QiblaResult(
+    public val bearing: Double,
+    public val distanceKm: Double
 )
 
 /**
@@ -16,7 +16,7 @@ data class QiblaResult(
  * @param lng Observer's longitude in decimal degrees.
  * @return A QiblaResult containing the initial bearing to Mecca in degrees from true north, and the distance in km.
  */
-fun tauqeetQibla(lat: Double, lng: Double): QiblaResult? {
+public fun tauqeetQibla(lat: Double, lng: Double): QiblaResult? {
     val meccaLat = 21.422487
     val meccaLng = 39.826206
 
@@ -39,6 +39,6 @@ fun tauqeetQibla(lat: Double, lng: Double): QiblaResult? {
 /**
  * Backward compatible top-level function.
  */
-fun bearingToMecca(lat: Double, lng: Double): Double? {
+public fun bearingToMecca(lat: Double, lng: Double): Double? {
     return tauqeetQibla(lat, lng)?.bearing
 }

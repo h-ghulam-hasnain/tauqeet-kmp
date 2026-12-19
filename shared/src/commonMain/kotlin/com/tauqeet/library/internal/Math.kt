@@ -15,7 +15,7 @@ import kotlin.math.tan
  * Great-circle distance between two geographic points using the Haversine formula.
  * @returns Distance in kilometres.
  */
-fun haversineDistance(
+internal fun haversineDistance(
     lat1: Double,
     lon1: Double,
     lat2: Double,
@@ -37,7 +37,7 @@ fun haversineDistance(
  * Initial bearing from point 1 to point 2 using the Spherical Law of Cosines.
  * @returns Bearing in degrees, 0..360 (clockwise from true north).
  */
-fun sphericalLawOfCosinesBearing(
+internal fun sphericalLawOfCosinesBearing(
     lat1: Double,
     lon1: Double,
     lat2: Double,
@@ -63,7 +63,7 @@ fun sphericalLawOfCosinesBearing(
  *
  * @returns Bearing in degrees, 0..360.
  */
-fun rhumbLineBearing(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+internal fun rhumbLineBearing(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
     val phi1 = degreesToRadians(lat1)
     val phi2 = degreesToRadians(lat2)
 
@@ -78,7 +78,7 @@ fun rhumbLineBearing(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Do
     return ((radiansToDegrees(atan2(deltaLambda, deltaPhi)) % 360.0) + 360.0) % 360.0
 }
 
-data class VincentyResult(val bearing: Double, val distanceKm: Double)
+internal data class VincentyResult(val bearing: Double, val distanceKm: Double)
 
 /**
  * Vincenty Inverse formula — initial forward azimuth (bearing) and distance on the WGS-84
@@ -99,7 +99,7 @@ data class VincentyResult(val bearing: Double, val distanceKm: Double)
  * @returns A VincentyResult containing bearing and distance, or `null` if the
  *   algorithm fails to converge (antipodal or co-incident points).
  */
-fun calculateVincentyInverse(
+internal fun calculateVincentyInverse(
     lat1: Double,
     lon1: Double,
     lat2: Double,

@@ -10,7 +10,7 @@ import kotlin.math.roundToInt
  * @receiver Milliseconds since UTC midnight.
  * @return A zero-padded 24-hour time string, e.g. `"05:32:07"` or `"23:59:59"`.
  */
-fun Long.toTimeString(): String {
+public fun Long.toTimeString(): String {
     val totalSeconds = (this / 1000.0).roundToInt()
     val normalizedSeconds = ((totalSeconds % 86400) + 86400) % 86400
     val hours = normalizedSeconds / 3600
@@ -31,7 +31,7 @@ fun Long.toTimeString(): String {
  * @receiver Milliseconds since UTC midnight.
  * @return A zero-padded 24-hour time string without seconds, e.g. `"05:32"`.
  */
-fun Long.toTimeStringShort(): String {
+public fun Long.toTimeStringShort(): String {
     val totalSeconds = (this / 1000.0).roundToInt()
     val normalizedSeconds = ((totalSeconds % 86400) + 86400) % 86400
     val hours = normalizedSeconds / 3600
@@ -51,7 +51,7 @@ fun Long.toTimeStringShort(): String {
  * @receiver Milliseconds since UTC midnight.
  * @return A zero-padded ISO 8601 time string, e.g. `"04:32:00"`.
  */
-fun Long.toISOTimeString(): String {
+public fun Long.toISOTimeString(): String {
     return this.toTimeString()
 }
 
@@ -64,7 +64,7 @@ fun Long.toISOTimeString(): String {
  * @receiver Milliseconds since UTC midnight.
  * @return A zero-padded time string with milliseconds, e.g. `"04:32:00.750"`.
  */
-fun Long.toISOTimeStringWithMillis(): String {
+public fun Long.toISOTimeStringWithMillis(): String {
     val normalizedMs = ((this % 86400000L) + 86400000L) % 86400000L
     val hours = normalizedMs / 3600000L
     val minutes = (normalizedMs % 3600000L) / 60000L

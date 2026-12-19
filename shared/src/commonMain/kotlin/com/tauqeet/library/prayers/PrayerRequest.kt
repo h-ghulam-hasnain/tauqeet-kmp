@@ -15,7 +15,7 @@ import com.tauqeet.library.validateTimezoneOffset
  *                          This adds a small safety margin in accordance with traditional Fiqh caution.
  * @property NEAREST        Standard rounding to the nearest second. No safety bias.
  */
-enum class RoundingStrategy {
+public enum class RoundingStrategy {
     FIQH_IHTIYAT,
     NEAREST
 }
@@ -35,15 +35,15 @@ enum class RoundingStrategy {
  * @property customMethodParams  When non-null, overrides [method]'s angles/intervals entirely. Default: null.
  * @property roundingStrategy    Rounding convention applied to millisecond results. Default: [RoundingStrategy.FIQH_IHTIYAT].
  */
-data class PrayerCalculationParameters(
-    val method: CalculationMethod = CalculationMethod.KARACHI,
-    val madhab: Madhab = Madhab.HANAFI,
-    val highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT,
-    val elevationMeters: Double = 0.0,
-    val temperatureC: Double = 10.0,
-    val pressureMbar: Double = 1010.0,
-    val customMethodParams: CalculationMethodParameters? = null,
-    val roundingStrategy: RoundingStrategy = RoundingStrategy.FIQH_IHTIYAT
+public data class PrayerCalculationParameters(
+    public val method: CalculationMethod = CalculationMethod.KARACHI,
+    public val madhab: Madhab = Madhab.HANAFI,
+    public val highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT,
+    public val elevationMeters: Double = 0.0,
+    public val temperatureC: Double = 10.0,
+    public val pressureMbar: Double = 1010.0,
+    public val customMethodParams: CalculationMethodParameters? = null,
+    public val roundingStrategy: RoundingStrategy = RoundingStrategy.FIQH_IHTIYAT
 )
 
 /**
@@ -66,13 +66,13 @@ data class PrayerCalculationParameters(
  * @property calculationParameters The full set of calculation parameters (method, madhab, etc.).
  * @property includeAdvancedMetadata  When `true`, the result includes per-prayer VSOP87 diagnostics.
  */
-data class PrayerRequest internal constructor(
-    val latitude: Double,
-    val longitude: Double,
-    val date: DateComponents,
-    val timeZoneOffset: Double,
-    val calculationParameters: PrayerCalculationParameters,
-    val includeAdvancedMetadata: Boolean
+public data class PrayerRequest internal constructor(
+    public val latitude: Double,
+    public val longitude: Double,
+    public val date: DateComponents,
+    public val timeZoneOffset: Double,
+    public val calculationParameters: PrayerCalculationParameters,
+    public val includeAdvancedMetadata: Boolean
 )
 
 /**
@@ -99,7 +99,7 @@ data class PrayerRequest internal constructor(
  * @throws [com.tauqeet.library.TauqeetException] if any value set inside the builder is out of range.
  */
 @Throws(TauqeetException::class)
-inline fun prayerRequest(builder: PrayerRequestBuilder.() -> Unit): PrayerRequest =
+public inline fun prayerRequest(builder: PrayerRequestBuilder.() -> Unit): PrayerRequest =
     PrayerRequestBuilder().apply(builder).build()
 
 /**
@@ -115,20 +115,20 @@ inline fun prayerRequest(builder: PrayerRequestBuilder.() -> Unit): PrayerReques
  * @property calculation           Nested builder for calculation parameters. Default: KARACHI/HANAFI/MIDDLE_OF_NIGHT.
  * @property includeAdvancedMetadata  When `true`, the result includes per-prayer VSOP87 diagnostics. Default: false.
  */
-class PrayerRequestBuilder {
-    var latitude: Double = Double.NaN
-    var longitude: Double = Double.NaN
-    var date: DateComponents = DateComponents(1970, 1, 1)
-    var timeZoneOffset: Double = 0.0
-    var calculation: PrayerCalculationParametersBuilder = PrayerCalculationParametersBuilder()
-    var includeAdvancedMetadata: Boolean = false
+public class PrayerRequestBuilder {
+    public var latitude: Double = Double.NaN
+    public var longitude: Double = Double.NaN
+    public var date: DateComponents = DateComponents(1970, 1, 1)
+    public var timeZoneOffset: Double = 0.0
+    public var calculation: PrayerCalculationParametersBuilder = PrayerCalculationParametersBuilder()
+    public var includeAdvancedMetadata: Boolean = false
 
     /**
      * Configures the calculation parameters via a nested DSL block.
      *
      * @param builder  Lambda applied to [PrayerCalculationParametersBuilder].
      */
-    fun calculation(builder: PrayerCalculationParametersBuilder.() -> Unit) {
+    public fun calculation(builder: PrayerCalculationParametersBuilder.() -> Unit) {
         calculation.apply(builder)
     }
 
@@ -140,7 +140,7 @@ class PrayerRequestBuilder {
      *         or [date] components are outside their valid ranges.
      */
     @Throws(TauqeetException::class)
-    fun build(): PrayerRequest {
+    public fun build(): PrayerRequest {
         validateLatitude(latitude)
         validateLongitude(longitude)
         validateTimezoneOffset(timeZoneOffset)
@@ -170,18 +170,18 @@ class PrayerRequestBuilder {
  * @property customMethodParams  Fully custom angle/interval override. When non-null, [method] angles are ignored. Default: null.
  * @property roundingStrategy    Rounding convention. Default: [RoundingStrategy.FIQH_IHTIYAT].
  */
-class PrayerCalculationParametersBuilder {
-    var method: CalculationMethod = CalculationMethod.KARACHI
-    var madhab: Madhab = Madhab.HANAFI
-    var highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT
-    var elevationMeters: Double = 0.0
-    var temperatureC: Double = 10.0
-    var pressureMbar: Double = 1010.0
-    var customMethodParams: CalculationMethodParameters? = null
-    var roundingStrategy: RoundingStrategy = RoundingStrategy.FIQH_IHTIYAT
+public class PrayerCalculationParametersBuilder {
+    public var method: CalculationMethod = CalculationMethod.KARACHI
+    public var madhab: Madhab = Madhab.HANAFI
+    public var highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT
+    public var elevationMeters: Double = 0.0
+    public var temperatureC: Double = 10.0
+    public var pressureMbar: Double = 1010.0
+    public var customMethodParams: CalculationMethodParameters? = null
+    public var roundingStrategy: RoundingStrategy = RoundingStrategy.FIQH_IHTIYAT
 
     /** Builds an immutable [PrayerCalculationParameters] snapshot from the current builder state. */
-    fun toParams(): PrayerCalculationParameters = PrayerCalculationParameters(
+    public fun toParams(): PrayerCalculationParameters = PrayerCalculationParameters(
         method = method,
         madhab = madhab,
         highLatitudeRule = highLatitudeRule,

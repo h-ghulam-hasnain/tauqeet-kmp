@@ -6,7 +6,7 @@ import com.tauqeet.library.astronomy.InvalidArgumentError
  * Validates latitude and longitude values, throwing InvalidArgumentError with a
  * descriptive message if a value is out of its legal range.
  */
-fun validateCoordinates(latitude: Double, longitude: Double) {
+internal fun validateCoordinates(latitude: Double, longitude: Double) {
     if (latitude.isNaN()) {
         throw InvalidArgumentError("Latitude must be a number, received: $latitude")
     }
