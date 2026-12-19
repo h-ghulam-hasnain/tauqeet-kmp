@@ -21,7 +21,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 // SafeResult is in the same package; no import needed
 
-data class DateComponents(val year: Int, val month: Int, val day: Int)
+public data class DateComponents(public val year: Int, public val month: Int, public val day: Int)
 
 /**
  * The main entry point for the Tauqeet library.
@@ -52,15 +52,15 @@ data class DateComponents(val year: Int, val month: Int, val day: Int)
  *
  * @throws TauqeetException if any parameter is outside its valid range.
  */
-class Tauqeet @Throws(TauqeetException::class) constructor(
-    val method: CalculationMethod = CalculationMethod.KARACHI,
-    val madhab: Madhab = Madhab.HANAFI,
-    val highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT,
-    val elevationMeters: Double = 0.0,
-    val temperatureC: Double = 10.0,
-    val pressureMbar: Double = 1010.0,
-    val customMethodParams: com.tauqeet.library.prayers.CalculationMethodParameters? = null,
-    val roundingStrategy: RoundingStrategy = RoundingStrategy.FIQH_IHTIYAT
+public class Tauqeet @Throws(TauqeetException::class) constructor(
+    public val method: CalculationMethod = CalculationMethod.KARACHI,
+    public val madhab: Madhab = Madhab.HANAFI,
+    public val highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT,
+    public val elevationMeters: Double = 0.0,
+    public val temperatureC: Double = 10.0,
+    public val pressureMbar: Double = 1010.0,
+    public val customMethodParams: com.tauqeet.library.prayers.CalculationMethodParameters? = null,
+    public val roundingStrategy: RoundingStrategy = RoundingStrategy.FIQH_IHTIYAT
 ) {
     // Validate constructor-level environmental parameters immediately on construction.
     init {
@@ -111,7 +111,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
         )
     )
     @Throws(TauqeetException::class)
-    fun computePrayerTimes(
+    public fun computePrayerTimes(
         year: Int,
         month: Int,
         day: Int,
@@ -160,7 +160,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
         )
     )
     @Throws(TauqeetException::class)
-    fun computePrayerTimes(
+    public fun computePrayerTimes(
         date: DateComponents,
         lat: Double,
         lng: Double,
@@ -181,6 +181,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
                 temperatureC = this@Tauqeet.temperatureC
                 pressureMbar = this@Tauqeet.pressureMbar
                 customMethodParams = this@Tauqeet.customMethodParams
+                roundingStrategy = this@Tauqeet.roundingStrategy
             }
         }
     )
@@ -204,7 +205,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @throws TauqeetException if any input parameter inside the request is outside its valid range.
      */
     @Throws(TauqeetException::class)
-    fun computePrayerTimes(request: PrayerRequest): PrayerTimesResult {
+    public fun computePrayerTimes(request: PrayerRequest): PrayerTimesResult {
         val jd = dateToJulianDay(request.date.year, request.date.month, request.date.day.toDouble())
         val paramsToUse = request.calculationParameters.customMethodParams ?: request.calculationParameters.method.params
         val methodName = if (request.calculationParameters.customMethodParams != null) "CUSTOM" else request.calculationParameters.method.name
@@ -254,7 +255,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @throws TauqeetException if [lat] or [lng] is out of range.
      */
     @Throws(TauqeetException::class)
-    fun qiblaDirection(lat: Double, lng: Double): QiblaResult? {
+    public fun qiblaDirection(lat: Double, lng: Double): QiblaResult? {
         validateLatitude(lat)
         validateLongitude(lng)
         return tauqeetQibla(lat, lng)
@@ -271,7 +272,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @throws TauqeetException if [lat] or [lng] is out of range.
      */
     @Throws(TauqeetException::class)
-    fun qiblaBearing(lat: Double, lng: Double): Double? {
+    public fun qiblaBearing(lat: Double, lng: Double): Double? {
         validateLatitude(lat)
         validateLongitude(lng)
         return bearingToMecca(lat, lng)
@@ -288,7 +289,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @return [SafeResult.Success] on success, [SafeResult.Failure] on validation error.
      * @see computePrayerTimes for the throwing variant.
      */
-    fun computePrayerTimesSafe(request: PrayerRequest): SafeResult<PrayerTimesResult> {
+    public fun computePrayerTimesSafe(request: PrayerRequest): SafeResult<PrayerTimesResult> {
         return try {
             SafeResult.Success(computePrayerTimes(request))
         } catch (e: TauqeetException) {
@@ -307,7 +308,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @return [SafeResult.Success] on success, [SafeResult.Failure] on validation error.
      * @see computePrayerTimesSafe for the overload accepting a pre-built [PrayerRequest].
      */
-    fun computePrayerTimesSafe(builder: com.tauqeet.library.prayers.PrayerRequestBuilder.() -> Unit): SafeResult<PrayerTimesResult> {
+    public fun computePrayerTimesSafe(builder: com.tauqeet.library.prayers.PrayerRequestBuilder.() -> Unit): SafeResult<PrayerTimesResult> {
         return try {
             SafeResult.Success(computePrayerTimes(prayerRequest(builder)))
         } catch (e: TauqeetException) {
@@ -327,7 +328,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @throws TauqeetException if any input parameter is outside its valid range.
      */
     @Throws(TauqeetException::class)
-    fun computePrayerTimes(
+    public fun computePrayerTimes(
         date: LocalDate,
         lat: Double,
         lng: Double,
@@ -347,6 +348,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
             temperatureC = this@Tauqeet.temperatureC
             pressureMbar = this@Tauqeet.pressureMbar
             customMethodParams = this@Tauqeet.customMethodParams
+            roundingStrategy = this@Tauqeet.roundingStrategy
         }
     })
 
@@ -364,7 +366,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
      * @throws TauqeetException if any input parameter is outside its valid range.
      */
     @Throws(TauqeetException::class)
-    fun computePrayerTimes(
+    public fun computePrayerTimes(
         instant: Instant,
         lat: Double,
         lng: Double,
@@ -386,7 +388,7 @@ class Tauqeet @Throws(TauqeetException::class) constructor(
  * @throws TauqeetException if any input parameter is outside its valid range.
  */
 @Throws(TauqeetException::class)
-fun getPrayerTimes(request: PrayerRequest): PrayerTimesResult = Tauqeet().computePrayerTimes(request)
+public fun getPrayerTimes(request: PrayerRequest): PrayerTimesResult = Tauqeet().computePrayerTimes(request)
 
 /**
  * Top-level convenience function for safe, one-off calculations.
@@ -396,7 +398,7 @@ fun getPrayerTimes(request: PrayerRequest): PrayerTimesResult = Tauqeet().comput
  * @param request A [PrayerRequest] containing location, date, timezone, and calculation parameters.
  * @return [SafeResult.Success] on success, [SafeResult.Failure] on validation error.
  */
-fun getPrayerTimesSafe(request: PrayerRequest): SafeResult<PrayerTimesResult> = Tauqeet().computePrayerTimesSafe(request)
+public fun getPrayerTimesSafe(request: PrayerRequest): SafeResult<PrayerTimesResult> = Tauqeet().computePrayerTimesSafe(request)
 
 /**
  * Top-level convenience function for safe, one-off calculations using a DSL builder block.
@@ -407,5 +409,5 @@ fun getPrayerTimesSafe(request: PrayerRequest): SafeResult<PrayerTimesResult> = 
  *                that configures the request.
  * @return [SafeResult.Success] on success, [SafeResult.Failure] on validation error.
  */
-fun getPrayerTimesSafe(builder: com.tauqeet.library.prayers.PrayerRequestBuilder.() -> Unit): SafeResult<PrayerTimesResult> = 
+public fun getPrayerTimesSafe(builder: com.tauqeet.library.prayers.PrayerRequestBuilder.() -> Unit): SafeResult<PrayerTimesResult> = 
     Tauqeet().computePrayerTimesSafe(builder)
