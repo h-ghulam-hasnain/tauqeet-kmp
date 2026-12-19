@@ -29,7 +29,7 @@ when (val result = getPrayerTimesSafe { /* ... */ }) {
         println("Fajr: ${result.data.fajr?.toTimeString()}")
     }
     is SafeResult.Failure -> {
-        // result.code contains error code (e.g., "INVALID_LATITUDE")
+        // result.errorCode contains TauqeetErrorCode (e.g., TauqeetErrorCode.INVALID_LATITUDE)
         // result.message contains human-readable message
         // result.cause contains the underlying TauqeetException if needed
         println("Error: ${result.message}")
@@ -141,6 +141,7 @@ val result = getPrayerTimesSafe {
 
 Always check that `timeZoneOffset` is set correctly. Default is `0.0` (UTC).
 
+```kotlin
 tauqeet.computePrayerTimes(
     prayerRequest {
         latitude = lat
@@ -191,5 +192,5 @@ import com.tauqeet.library.toISOTimeStringWithMillis
 **Fix:** Ensure you have `mavenCentral()` in your repositories block and are using the correct group ID:
 ```kotlin
 repositories { mavenCentral() }
-dependencies { implementation("io.github.h-ghulam-hasnain:tauqeet-kmp:0.2.0") }
+dependencies { implementation("io.github.h-ghulam-hasnain:tauqeet-kmp:0.3.0") }
 ```

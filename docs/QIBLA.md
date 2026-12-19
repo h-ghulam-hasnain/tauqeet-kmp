@@ -32,26 +32,22 @@ when (qibla) {
 }
 ```
 
-### Instance Methods (With Environmental Parameters)
+### Instance Methods
 
-If you need to influence the calculation with environmental parameters (elevation, temperature, pressure), use the instance methods on `Tauqeet`:
+If you already hold a `Tauqeet` instance for prayer-time configuration, you can also invoke Qibla directly on it:
 
 **`Tauqeet.qiblaDirection(lat: Double, lng: Double): QiblaResult?`**
 
-Returns both bearing and distance, with the environmental parameters configured on the `Tauqeet` instance applied.
+Validates `lat` and `lng` and delegates to `tauqeetQibla(lat, lng)`, returning both bearing and distance. (Environmental parameters like elevation, temperature, and pressure apply to prayer-time refraction only, not Qibla geodesics.)
 
 ```kotlin
-val tauqeet = Tauqeet(
-    elevationMeters = 1000.0,  // mountain location
-    temperatureC = 5.0,
-    pressureMbar = 950.0
-)
+val tauqeet = Tauqeet()
 val qibla = tauqeet.qiblaDirection(lat = 51.5072, lng = -0.1276)
 ```
 
 **`Tauqeet.qiblaBearing(lat: Double, lng: Double): Double?`**
 
-A backward-compatible convenience method that returns just the bearing angle (ignoring distance). Internally delegates to `qiblaDirection()`.
+A backward-compatible convenience method that returns just the bearing angle (ignoring distance). Internally delegates to `bearingToMecca(lat, lng)`.
 
 ## Best Practices
 - Remember that the bearing returned is relative to **True North**, not Magnetic North. If you are building a compass app, you must account for magnetic declination based on the user's location to point the hardware compass correctly.

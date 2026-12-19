@@ -26,9 +26,10 @@ All parameters here are **OPTIONAL** with sensible defaults.
 | `madhab` | `Madhab` | `HANAFI` | Juristic method for Asr shadow length. |
 | `highLatitudeRule` | `HighLatitudeRule`| `MIDDLE_OF_NIGHT` | Fallback strategy for extreme northern/southern regions. |
 | `elevationMeters` | `Double` | `0.0` | Altitude above sea level in meters. Affects atmospheric dip. |
-| `temperatureC` | `Double` | `12.714` | Ambient temperature in Celsius. Affects refraction. |
+| `temperatureC` | `Double` | `10.0` | Ambient temperature in Celsius. Affects refraction. |
 | `pressureMbar` | `Double` | `1010.0` | Atmospheric pressure in millibars. Affects refraction. |
 | `customMethodParams` | `CalculationMethodParameters?` | `null` | Provide custom angles if overriding a preset `method`. |
+| `roundingStrategy` | `RoundingStrategy` | `FIQH_IHTIYAT` | Rounding convention (`FIQH_IHTIYAT` conservative or `NEAREST` second). |
 
 ### B. Computation Inputs (`PrayerRequest` / unified API)
 The preferred entry point is `computePrayerTimes(request: PrayerRequest)`. The older flat overloads still exist for compatibility, but they are now deprecated. For a single request, place any per-request overrides inside the nested `calculation { ... }` block so they do not affect the shared `Tauqeet` defaults.
@@ -98,4 +99,6 @@ Because the earth is tilted on its axis, solar behavior changes drastically at h
 When the engine detects Continuous Twilight or Polar Day, it uses the `highLatitudeRule` to estimate Fajr and Isha:
 - `MIDDLE_OF_NIGHT`: The period from Sunset to Sunrise is divided in half. The first half is considered the "night" for Isha, the second half for Fajr.
 - `SEVENTH_OF_NIGHT`: The period from Sunset to Sunrise is divided into sevenths. Fajr begins 1/7th before Sunrise, and Isha begins 1/7th after Sunset.
-- `TWILIGHT_ANGLE`: The night is divided proportionally based on the twilight angle chosen in the `CalculationMethod`.
+- `ANGLE_BASED`: The night is divided proportionally based on the twilight angle chosen in the `CalculationMethod`.
+- `NEAREST_LATITUDE`: Uses equivalent prayer times from the nearest latitude below 48°.
+- `NONE`: Disables high-latitude estimation; unresolved times remain `null`.

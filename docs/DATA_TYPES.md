@@ -2,17 +2,22 @@
 
 This document details all data types returned by `tauqeet-kmp`, what they mean, and their edge cases (error states).
 
-## `SafeResult<T>` (Sealed Class)
+## `SafeResult<T>` (Sealed Interface)
 Returned by all `*Safe()` variants (e.g., `getPrayerTimesSafe()`, `computePrayerTimesSafe()`).
 
 ```kotlin
-sealed class SafeResult<out T> {
-    data class Success<out T>(val data: T) : SafeResult<T>()
+sealed interface SafeResult<out T> {
+    data class Success<out T>(val data: T) : SafeResult<T>
     data class Failure(
-        val code: String,
+        val errorCode: TauqeetErrorCode,
         val message: String,
         val cause: Throwable? = null
-    ) : SafeResult<Nothing>()
+    ) : SafeResult<Nothing>
+
+    val isSuccess: Boolean
+    val isFailure: Boolean
+    fun getOrNull(): T?
+    fun exceptionOrNull(): Throwable?
 }
 ```
 
@@ -23,21 +28,21 @@ when (val result = getPrayerTimesSafe { /* ... */ }) {
         println("Fajr: ${result.data.fajr?.toTimeString()}")
     }
     is SafeResult.Failure -> {
-        println("Error Code: ${result.code}")
+        println("Error Code: ${result.errorCode}")
         println("Message: ${result.message}")
         result.cause?.printStackTrace() // TauqeetException
     }
 }
 ```
 
-### Common Error Codes
-- `INVALID_LATITUDE` — latitude outside [-90.0, 90.0]
-- `INVALID_LONGITUDE` — longitude outside [-180.0, 180.0]
-- `INVALID_DATE` — month/day out of range
-- `INVALID_TIMEZONE_OFFSET` — outside [-12.0, +14.0]
-- `INVALID_ELEVATION` — outside [-500, 9000] meters
-- `INVALID_TEMPERATURE` — outside [-90, 80] Celsius
-- `INVALID_PRESSURE` — outside [100, 1100] millibars
+### `TauqeetErrorCode` Values
+- `INVALID_LATITUDE` — latitude outside [-90.0, 90.0] or NaN
+- `INVALID_LONGITUDE` — longitude outside [-180.0, 180.0] or NaN
+- `INVALID_DATE` — year outside [1, 3000], month outside [1, 12], or day out of range
+- `INVALID_TIMEZONE_OFFSET` — outside [-12.0, +14.0] hours or NaN
+- `INVALID_METHOD` — unrecognised or incompatible calculation method
+- `INVALID_CONFIG` — constructor/request environmental parameter out of range (`elevationMeters` outside [-500.0, 9000.0], `temperatureC` outside [-90.0, 80.0], or `pressureMbar` outside [100.0, 1100.0])
+- `UNRESOLVED_EXTREME_LATITUDE` — extreme latitude that cannot be resolved even after applying `HighLatitudeRule`
 
 ## `QiblaResult`
 Returned by `tauqeetQibla()` and `Tauqeet().qiblaDirection()`.
@@ -66,11 +71,17 @@ data class PrayerTimesResult(
     val asr: Long?,
     val maghrib: Long?,
     val isha: Long?,
+    val status: PrayerStatus = PrayerStatus.SUCCESS,
     val metadata: PrayerTimesMetadata? = null,
     val astronomicalMetadata: AstronomicalMetadata? = null,
     val flags: Int = 0,
     val resolutionInfo: ResolutionInfo? = null
-)
+) {
+    val isPolarDay: Boolean
+    val isPolarNight: Boolean
+    val isHighLatitudeFallback: Boolean
+    fun toSummaryString(): String
+}
 ```
 *Note: All time values (`Long`) are returned as milliseconds since midnight local time.*
 
@@ -82,11 +93,15 @@ data class PrayerTimesResult(
   - If a specific prayer time cannot occur astronomically, the chosen `HighLatitudeRule` is applied to produce a stable result when possible.
 - **Recommendation**: Always use safe-calls (`?.`) and handle nulls in your UI (e.g. `times.fajr?.toTimeString() ?: "--:--"`).
 
-### Formatter Extensions
-The library provides convenient extensions on `Long` to format these millisecond values into strings:
-- `toTimeString()`: e.g., `"05:14:32"`
-- `toTimeStringShort()`: e.g., `"05:14"`
-- `toISOTimeStringWithMillis()`: e.g., `"05:14:32.412"`
+### Formatter & Next-Prayer Extensions
+The library provides convenient extensions on `Long` and `PrayerTimesResult`:
+- `Long.toTimeString()`: e.g., `"05:14:32"`
+- `Long.toTimeStringShort()`: e.g., `"05:14"`
+- `Long.toISOTimeString()`: e.g., `"05:14:32"`
+- `Long.toISOTimeStringWithMillis()`: e.g., `"05:14:32.412"`
+- `Long.formatTime(pattern)`: supports `"HH:mm"`, `"24h"`, `"HH:mm:ss"`, `"12h"`, `"hh:mm a"`, `"hh:mm:ss a"`
+- `PrayerTimesResult.format(pattern)`: returns a `Map<String, String?>` of all seven prayer times
+- `PrayerTimesResult.getNextPrayer(nowMs)` / `getTimeRemaining(nowMs)`: returns `NextPrayerInfo?` with `name`, `timestampMs`, `timeRemainingMs`, `minutesUntil`, and `formattedRemaining`
 
 ## `PrayerTimesMetadata`
 Included inside `PrayerTimesResult` by default (if the calculation engine ran).

@@ -3,32 +3,32 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/) and follows [Semantic Versioning](https://semver.org/).
 
-## [0.3.0] - 2026-08-14
+## [0.3.0] - 2026-12-19
 
 ### Added
-- Added `kotlinx-datetime` support with seamless `LocalDate` and `Instant` overloads for `computePrayerTimes`.
-- Introduced `SafeResult` and `getPrayerTimesSafe` to allow for idiomatic Kotlin pattern matching without `try/catch` blocks.
-- Added domain-specific error codes to `TauqeetException` (e.g., `INVALID_LATITUDE`, `DATE_OUT_OF_RANGE`) for structured error handling.
-- Added top-level convenience functions `getPrayerTimes` and `getPrayerTimesSafe` for clean, single-call executions.
+- Added `kotlinx-datetime` support with `LocalDate` and `Instant` overloads for `computePrayerTimes`.
+- Introduced `SafeResult` and `getPrayerTimesSafe` for idiomatic Kotlin pattern matching without `try/catch` blocks.
+- Added domain-specific `TauqeetErrorCode` values (e.g., `INVALID_LATITUDE`, `INVALID_DATE`, `INVALID_CONFIG`) for structured error handling.
+- Added top-level convenience functions `getPrayerTimes` and `getPrayerTimesSafe`.
+- Added `QiblaJsResult` for safe, non-throwing Qibla bearing results in JavaScript.
+
+### Changed
+- Made `isNode()` and `isBrowser()` `internal` across all targets.
+- Enabled Kotlin `explicitApi()` mode and marked internal astronomy/math/time helpers `internal`.
+- Published the npm package under the scoped name `@h-ghulam-hasnain/tauqeet-kmp`.
+- Removed `com.android.library` from the root build; Android consumers use `tauqeet-kmp-jvm`.
+
+### Removed
+- **Breaking:** Removed `TauqeetJsBridge`, `calculatePrayerTimesKmp`, and `tauqeet-kmp-bridge.js`.
+- **Breaking:** Removed `longToString(Long)` from `@JsExport`.
 
 ### Fixed
-- Fixed timezone offset double-application bugs in tests and ensured robust calculation defaults.
-
-### Notes
-
-- Progress Report: Safe Nulls & Explicit Status for `tauqeet-kmp` (summary):
-	- `PrayerTimesResult.status` added and populated by `computePrayerTimes`.
-	- `HighLatitudeResolver` updated to use nullable `Double?` fields and to return `null` for unresolved times during Polar Day/Night where appropriate.
-	- Test run: `./gradlew :shared:allTests` — 86 passed, 2 failed; two unit tests that assumed `dhuhr != null` during Polar Night are now stale and need updating.
-	- Parity run: `npm run parity` showed remaining mismatches (12 failures) rooted in missing Continuous-Twilight 4-case logic — KMP currently applies MIDDLE_OF_NIGHT uniformly where JS intentionally returns `null` for some cases.
-	- Recommended next steps: update the two stale tests to accept `dhuhr == null` in Polar Night (to match JS), implement the Continuous-Twilight 4-case handling in `HighLatitudeResolver`, regenerate `kmp_results.json`, and re-run the parity harness.
-
-Run tests locally:
-```bash
-./gradlew :shared:allTests
-./gradlew :shared:jvmTest --tests "com.tauqeet.library.ParityExportTest"
-cd ../tauqeet-js && npm run parity
-```
+- Fixed `calculatePrayerTimes(lat, lng, isoDate, method)` in `TauqeetExport` to parse `YYYY-MM-DD` dates via `LocalDate.parse`, honor `method: Int` via `CalculationMethod` ordinal, and catch errors into `PrayerTimesJsResult(status = "ERROR", ...)`.
+- Fixed `qiblaBearing(lat, lng)` in `TauqeetExport` to catch validation errors into `QiblaJsResult` instead of throwing across the JS boundary.
+- Fixed `roundingStrategy` propagation in the `DateComponents` and `LocalDate` overloads of `Tauqeet.computePrayerTimes`.
+- Changed `kotlinx-datetime` dependency from `implementation` to `api` so transitive types are visible to consumers.
+- Removed the conflicting manual `signing` block in `shared/build.gradle.kts` in favor of Vanniktech's `ORG_GRADLE_PROJECT_signingInMemoryKey*` configuration.
+- Completed npm `package.json` metadata (`bugs`, `files`, `exports`, `sideEffects`, `publishConfig`) and unified group/version coordinates in `gradle.properties`.
 
 
 

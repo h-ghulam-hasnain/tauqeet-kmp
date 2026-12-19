@@ -112,7 +112,7 @@ when (result) {
         println("Dhuhr: ${result.data.dhuhr?.toTimeString()}")
     }
     is SafeResult.Failure -> {
-        println("Error (${result.code}): ${result.message}")
+        println("Error (${result.errorCode}): ${result.message}")
         // result.cause contains the underlying TauqeetException if needed
     }
 }
@@ -177,6 +177,33 @@ val times = tauqeet.computePrayerTimes(
 
 val fajrDeclination = times.astronomicalMetadata?.fajr?.DEC_deg
 ```
+
+### **JavaScript / TypeScript API (`calculatePrayerTimes` & `qiblaBearing`)**
+For JS/Node.js/Browser consumers (`npm install @h-ghulam-hasnain/tauqeet-kmp@0.3.0`), `calculatePrayerTimes` returns a `Promise<PrayerTimesJsResult>` and `qiblaBearing` returns a `QiblaJsResult`. Both catch validation/parsing errors and return `status = "ERROR"` with `errorMessage` instead of throwing across the JS boundary:
+
+```javascript
+const { calculatePrayerTimes, qiblaBearing } =
+  require("@h-ghulam-hasnain/tauqeet-kmp").com.tauqeet.library;
+
+const times = await calculatePrayerTimes(24.4539, 54.3773, "2026-01-15", 5);
+if (times.status === "ERROR") {
+  console.error(times.errorMessage);
+}
+const qibla = qiblaBearing(24.4539, 54.3773);
+```
+
+`method` maps to `CalculationMethod` by enum ordinal (default `5` = `KARACHI`):
+
+| `method` | Enum | `method` | Enum | `method` | Enum |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| `0` | `MWL` | `8` | `GULF` | `16` | `FRANCE_12` |
+| `1` | `ISNA` | `9` | `DUBAI` | `17` | `FRANCE_15` |
+| `2` | `EGYPT` | `10` | `KUWAIT` | `18` | `FRANCE_18` |
+| `3` | `MAKKAH` | `11` | `QATAR` | `19` | `TURKEY` |
+| `4` | `UMM_AL_QURA` | `12` | `SINGAPORE` | `20` | `UK_UNIFIED` |
+| `5` | `KARACHI` (default) | `13` | `JAKIM` | `21` | `NORTH_AFRICA` |
+| `6` | `TEHRAN` | `14` | `KEMENAG` | `22` | `RUSSIA` |
+| `7` | `JAFARI` | `15` | `FRANCE` | `23` | `ALGERIA` |
 
 ---
 

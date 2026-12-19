@@ -60,7 +60,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.h-ghulam-hasnain:tauqeet-kmp:0.2.2")
+    implementation("io.github.h-ghulam-hasnain:tauqeet-kmp:0.3.0")
 }
 ```
 
@@ -68,7 +68,20 @@ dependencies {
 Install the package via npm:
 
 ```bash
-npm install tauqeet-kmp@0.2.2
+npm install @h-ghulam-hasnain/tauqeet-kmp@0.3.0
+```
+
+```javascript
+const { calculatePrayerTimes, qiblaBearing } =
+  require("@h-ghulam-hasnain/tauqeet-kmp").com.tauqeet.library;
+
+// method is the CalculationMethod enum ordinal (default 5 = KARACHI):
+// 0=MWL, 1=ISNA, 2=EGYPT, 3=MAKKAH, 4=UMM_AL_QURA, 5=KARACHI, 6=TEHRAN,
+// 7=JAFARI, 8=GULF, 9=DUBAI, 10=KUWAIT, 11=QATAR, 12=SINGAPORE, 13=JAKIM,
+// 14=KEMENAG, 15=FRANCE, 16=FRANCE_12, 17=FRANCE_15, 18=FRANCE_18,
+// 19=TURKEY, 20=UK_UNIFIED, 21=NORTH_AFRICA, 22=RUSSIA, 23=ALGERIA
+const times = await calculatePrayerTimes(24.8607, 67.0011, "2026-01-15", 5);
+const qibla = qiblaBearing(24.8607, 67.0011);
 ```
 
 ### iOS (CocoaPods)
@@ -119,7 +132,6 @@ import com.tauqeet.library.Tauqeet
 import com.tauqeet.library.prayers.CalculationMethod
 import com.tauqeet.library.prayers.Madhab
 import com.tauqeet.library.toTimeString
-import com.tauqeet.library.prayers.toISOTimes
 
 fun main() {
     val tauqeet = Tauqeet(
@@ -191,8 +203,8 @@ when (result) {
         println("Fajr is at: ${result.data.fajr}")
     }
     is SafeResult.Failure -> {
-        // e.g., result.code == "INVALID_LATITUDE"
-        println("Error [${result.code}]: ${result.message}")
+        // e.g., result.errorCode == TauqeetErrorCode.INVALID_LATITUDE
+        println("Error [${result.errorCode}]: ${result.message}")
     }
 }
 ```
@@ -222,22 +234,23 @@ val times = tauqeet.computePrayerTimes(
 - `MWL` (Muslim World League)
 - `ISNA` (Islamic Society of North America)
 - `EGYPT` (Egyptian General Authority of Survey)
-- `MAKKAH` (Umm al-Qura University)
+- `MAKKAH` / `UMM_AL_QURA` (Umm al-Qura University)
 - `KARACHI` (University of Islamic Sciences, Karachi)
 - `TEHRAN` (Institute of Geophysics, University of Tehran)
 - `JAFARI` (Shia Ithna Ashari)
 - `ALGERIA` (18° Fajr, 12° Isha)
-- And more (`GULF`, `KUWAIT`, `QATAR`, `SINGAPORE`, `FRANCE`, `TURKEY`, `RUSSIA`)
+- And more (`GULF`, `DUBAI`, `KUWAIT`, `QATAR`, `SINGAPORE`, `JAKIM`, `KEMENAG`, `FRANCE`, `FRANCE_12`, `FRANCE_15`, `FRANCE_18`, `TURKEY`, `UK_UNIFIED`, `NORTH_AFRICA`, `RUSSIA`)
 - **`CUSTOM`**: You can pass your own `CalculationMethodParameters` to `computePrayerTimes` or `Tauqeet` instance for custom angles.
+- **Auto-resolution by country**: Use `CountryMethodResolver.resolve(countryCode)` (e.g., `"PK"` → `KARACHI`, `"SA"` → `UMM_AL_QURA`).
 
 ## Supported Madhabs
 The library supports all classical schools of thought. `SHAFI` mathematically encompasses `MALIKI`, `HANBALI`, and `JAAFARI` (shadow factor 1), while `HANAFI` uses shadow factor 2. For convenience, aliases (`MALIKI`, `HANBALI`, `JAAFARI`) are included in the enum.
 
 ## Documentation
 
-- **API reference (KDoc/Dokka):** `tauqeet-kmp-0.2.2-javadoc.jar` on [Maven Central](https://repo1.maven.org/maven2/io/github/h-ghulam-hasnain/tauqeet-kmp/0.2.2/)
+- **API reference (KDoc/Dokka):** `tauqeet-kmp-0.3.0-javadoc.jar` on [Maven Central](https://repo1.maven.org/maven2/io/github/h-ghulam-hasnain/tauqeet-kmp/0.3.0/)
 - **Android Studio / IntelliJ:** inline KDoc appears automatically in autocomplete after adding the dependency
-- **JS API:** `tauqeet-kmp-shared.d.ts` provides full TypeScript types after `npm install tauqeet-kmp@0.2.2`
+- **JS API:** `tauqeet-kmp-shared.d.ts` provides full TypeScript types after `npm install @h-ghulam-hasnain/tauqeet-kmp@0.3.0`
 
 ## Testing & Quality Assurance
 

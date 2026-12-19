@@ -20,7 +20,7 @@ val result = getPrayerTimesSafe {
         madhab = Madhab.HANAFI
         highLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT
         elevationMeters = 0.0
-        temperatureC = 12.714
+        temperatureC = 10.0
         pressureMbar = 1010.0
     }
 }
@@ -36,7 +36,7 @@ val tauqeet = Tauqeet(
     madhab = Madhab.HANAFI,
     highLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT,
     elevationMeters = 0.0,
-    temperatureC = 12.714,
+    temperatureC = 10.0,
     pressureMbar = 1010.0
 )
 
@@ -490,6 +490,12 @@ println(fajrMs?.toISOTimeStringWithMillis()) // → "04:23:00.000"
 // Null-safe UI display pattern — never show a blank
 val display = fajrMs?.toTimeStringShort() ?: "--:--"
 println(display) // → "--:--" during Polar Night
+
+// 12-hour format and Next Prayer helper
+println(fajrMs?.formatTime("12h"))          // → "04:23 AM"
+val formattedMap = times.format("hh:mm a")  // Map of all 7 prayers
+val next = times.getNextPrayer(nowMs = 43_200_000L) // e.g. at 12:00
+println("Next: ${next?.name} in ${next?.formattedRemaining}")
 ```
 
 ---
