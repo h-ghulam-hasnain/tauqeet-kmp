@@ -66,6 +66,7 @@ public data class PrayerCalculationParameters(
  * @property calculationParameters The full set of calculation parameters (method, madhab, etc.).
  * @property includeAdvancedMetadata  When `true`, the result includes per-prayer VSOP87 diagnostics.
  */
+@ConsistentCopyVisibility
 public data class PrayerRequest internal constructor(
     public val latitude: Double,
     public val longitude: Double,

@@ -2,7 +2,8 @@ import dev.petuska.npm.publish.task.NpmPublishTask
 
 plugins {
     kotlin("multiplatform")
-    kotlin("plugin.serialization") version "2.0.0"
+    kotlin("plugin.serialization") version "2.1.21"
+    kotlin("plugin.js-plain-objects") version "2.1.21"
     id("com.vanniktech.maven.publish") version "0.28.0"
     id("org.jetbrains.dokka") version "2.0.0"
     kotlin("npm-publish") version "3.7.0"
