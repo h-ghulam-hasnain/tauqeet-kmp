@@ -6,6 +6,8 @@ import com.tauqeet.library.prayers.Madhab
 import com.tauqeet.library.prayers.RoundingStrategy
 import com.tauqeet.library.prayers.computePrayerTimes as internalComputePrayerTimes
 import com.tauqeet.library.time.dateToJulianDay
+import kotlin.js.ExperimentalJsExport
+import kotlin.js.JsExport
 import kotlinx.datetime.LocalDate
 
 /**
@@ -40,6 +42,8 @@ public data class PrayerTimesOptions(
 /**
  * Prayer times result in milliseconds since midnight in the requested [PrayerTimesOptions.timezoneOffset].
  */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
 public data class PrayerTimesData(
     public val fajr: Double?,
     public val sunrise: Double?,

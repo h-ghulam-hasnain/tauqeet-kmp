@@ -1,11 +1,16 @@
 package com.tauqeet.library
 
+import kotlin.js.ExperimentalJsExport
+import kotlin.js.JsExport
+
 /**
  * Error payload returned inside [TauqeetResult] when an operation fails.
  *
  * @property code    Machine-readable error code (e.g., `"INVALID_COORDINATES"`, `"INVALID_METHOD"`).
  * @property message Human-readable description of the error.
  */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
 public data class TauqeetErrorInfo(
     public val code: String,
     public val message: String
@@ -18,6 +23,8 @@ public data class TauqeetErrorInfo(
  * @property value The result payload when `ok == true`, or `null` on error.
  * @property error The error details when `ok == false`, or `null` on success.
  */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
 public data class TauqeetResult<out T>(
     public val ok: Boolean,
     public val value: T? = null,

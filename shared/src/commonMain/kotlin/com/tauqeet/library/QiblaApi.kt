@@ -1,6 +1,8 @@
 package com.tauqeet.library
 
 import com.tauqeet.library.qibla.tauqeetQibla
+import kotlin.js.ExperimentalJsExport
+import kotlin.js.JsExport
 
 /**
  * Options for [qiblaDirection].
@@ -16,6 +18,8 @@ public data class QiblaOptions(
 /**
  * Qibla bearing (degrees clockwise from True North) and distance to the Kaaba in kilometers.
  */
+@OptIn(ExperimentalJsExport::class)
+@JsExport
 public data class QiblaData(
     public val bearing: Double?,
     public val distanceKm: Double
