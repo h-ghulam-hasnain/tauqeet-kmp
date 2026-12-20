@@ -1,3 +1,8 @@
+// TODO(0.5.0): Remove this shim by migrating the remaining tests to the
+// top-level calculatePrayerTimes / qiblaDirection API. Currently used by:
+// CIParityTest, ExactParityTest, ParityExportTest, ComparisonDumper,
+// RobustnessAndSafetyTest, RealWorldCitiesTest, HighLatitudeTest,
+// HighLatitudeRuleTest, SolsticeTest, SolsticeAndHighLatitudeTest.
 package com.tauqeet.library
 
 import com.tauqeet.library.prayers.CalculationMethod

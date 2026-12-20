@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.4.0] - 2026-12-20
+
+### Breaking
+- Removed `Tauqeet` class. Use the top-level `calculatePrayerTimes` and `qiblaDirection` functions instead.
+- Removed `SafeResult<T>` sealed interface. All operations now return `TauqeetResult<T>` (`ok`, `value`, `error` properties).
+- Removed `getNextPrayer` and `getTimeRemaining` methods. Compute the next prayer directly from `PrayerTimesData` fields.
+- Removed `bearingToMecca`; use `qiblaDirection(QiblaOptions(lat, lng))`.
+- Removed `method: Int` ordinal mapping from the JS API. Pass string method names (`method: "KARACHI"`) instead.
+- Removed the JS positional `calculatePrayerTimes(lat, lng, isoDate, method)` and `qiblaBearing(lat, lng)` functions. Use `calculatePrayerTimes({ lat, lng, date, ... })` and `qiblaDirection({ lat, lng })`.
+- Removed the JS `Promise` wrapper — `calculatePrayerTimes` is now synchronous in both Kotlin and JS.
+- Removed `PrayerTimesJsResult` and `QiblaJsResult` types. Return types are now `TauqeetResult<PrayerTimesData>` and `TauqeetResult<QiblaData>`.
+- Removed `PrayerTimesResult`, `PrayerTimesMetadata`, `ResolutionInfo`, `PrayerStatus`, `PrayerRequest` DSL, and `TauqeetException` from the public API (they are now `internal`).
+
+### Added
+- `TauqeetResult<T>` with `ok` / `value` / `error` properties plus `isError()`, `getOrNull()`, `errorOrNull()` helpers.
+- `TauqeetErrorInfo(code, message)`.
+- `PrayerTimesOptions(...)` and `PrayerTimesData(...)`.
+- `QiblaOptions(lat, lng)` and `QiblaData(bearing, distanceKm)`.
+- Top-level `calculatePrayerTimes(options: PrayerTimesOptions)` and `qiblaDirection(options: QiblaOptions)` functions.
+- Kotlin-only overload `calculatePrayerTimes(lat, lng, LocalDate, CalculationMethod, Madhab)`.
+- `Double.formatTime(pattern: String = "HH:mm:ss.SSS")` extension.
+- JS API using `@JsPlainObject` interfaces (`JsPrayerTimesOptions`, `JsQiblaOptions`).
+
+### Migration from 0.3.0
+- **Kotlin**: `Tauqeet().computePrayerTimes(24.86, 67.0, 2026, 1, 15)` -> `calculatePrayerTimes(PrayerTimesOptions(lat = 24.86, lng = 67.0, date = "2026-01-15"))`
+- **JS**: `await calculatePrayerTimes(24.86, 67.0, "2026-01-15", 5)` -> `calculatePrayerTimes({ lat: 24.86, lng: 67.0, date: "2026-01-15", method: "KARACHI" })`
+- **JS Qibla**: `qiblaBearing(24.86, 67.0)` -> `qiblaDirection({ lat: 24.86, lng: 67.0 })`
+
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/) and follows [Semantic Versioning](https://semver.org/).
 
