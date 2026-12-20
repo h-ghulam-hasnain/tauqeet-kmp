@@ -8,12 +8,12 @@ Because `tauqeet-kmp` does not operate on variable-length dynamic datasets (like
 
 | Module / Function | Big O Notation | Dominant Factor & Explanation |
 | :--- | :--- | :--- |
-| **VSOP87 Series Evaluation** (`astronomy/vsop87/`) | **$O(1)$** *(or $O(T)$ where $T \le 2500$)* | The VSOP87 model iterates over fixed-size static arrays containing roughly 2,500 periodic terms. While mathematically $O(1)$, this is the heaviest constant-time loop in the library, executing `cos()` functions thousands of times per call. |
-| **Iterative Prayer Solver** (`prayers/PrayerTimes.kt`) | **$O(1)$** *(or $O(I \times T)$)* | To find exact twilight intersections, the solver uses an iterative root-finding algorithm. The iterations ($I$) are strictly bounded by a maximum guard (e.g., 15 sweeps). Each iteration calls the $O(T)$ VSOP87 engine. |
-| **Qibla Bearing** (`qibla/Qibla.kt`) | **$O(1)$** | Evaluates a direct Vincenty geodesic formula using fixed trigonometric transformations. |
-| **Polynomials & Interpolation** (`internal/`) | **$O(1)$** *(or $O(D)$ where $D \le 5$)* | Evaluates polynomials (like $\Delta T$ formulas) where the degree $D$ is extremely small (max ~5). Uses Horner's method for optimal linear evaluation. |
-| **Refraction / Semidiameter** | **$O(1)$** | Direct mathematical formulas (Bennett's Refraction), no loops involved. |
-| **Public API** (`Tauqeet.computePrayerTimes`) | **$O(1)$** | Executes a fixed number of iterative solvers (for Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha). Constant total operations. |
+| **VSOP87 Series Evaluation** (`astronomy/VSOP87.kt`) | **$O(1)$** *(or $O(T)$ where $T \le 2500$)* | The VSOP87D model iterates over fixed-size static `DoubleArray` tables containing ~2,500 periodic terms. While mathematically $O(1)$, this is the heaviest constant-time loop in the library, executing `cos()` thousands of times per call. |
+| **Iterative Prayer Solver** (`prayers/PrayerSolvers.kt`, `prayers/PrayerTimes.kt`) | **$O(1)$** *(or $O(I \times T)$)* | To find exact twilight intersections, `IterativeSolver` uses an iterative root-finding algorithm. The iterations ($I$) are strictly bounded by a maximum guard. Each iteration calls the $O(T)$ VSOP87 engine. |
+| **Qibla Bearing & Distance** (`qibla/Qibla.kt`) | **$O(1)$** | Evaluates WGS-84 Vincenty inverse geodesic formula (bounded iterations) and Haversine distance using fixed trigonometric transformations. |
+| **Polynomials & Interpolation** (`internal/Polynomial.kt`, `internal/Interpolation.kt`) | **$O(1)$** *(or $O(D)$ where $D \le 5$)* | Evaluates polynomials (like $\Delta T$ formulas in `time/DeltaT.kt`) where the degree $D$ is small (max ~5). Uses Horner's method for optimal linear evaluation. |
+| **Refraction / Semidiameter** (`prayers/Refraction.kt`) | **$O(1)$** | Direct mathematical formulas (Bennett's Refraction), no loops involved. |
+| **Public API** (`Tauqeet.kt`: `getPrayerTimes`, `computePrayerTimes`, `getQibla`, `computeQibla`) | **$O(1)$** | Executes a fixed number of iterative solvers (for Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) and safe/throwing wrappers. Constant total operations. |
 
 ## 2. Space Complexity & Memory Allocation
 
