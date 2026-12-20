@@ -5,7 +5,7 @@ import com.tauqeet.library.prayers.prayerRequest
 import com.tauqeet.library.prayers.CalculationMethod
 import org.junit.Test
 import java.io.File
-import com.tauqeet.library.qibla.bearingToMecca
+
 
 class ComparisonDumper {
     @Test
@@ -30,7 +30,7 @@ class ComparisonDumper {
                         this.longitude = lng
                         this.timeZoneOffset = 0.0
                     })
-                    val qibla = bearingToMecca(lat, lng)
+                    val qibla = qiblaDirection(QiblaOptions(lat, lng)).value?.bearing
                     if (!first) sb.append(",\n")
                     sb.append("""{"lat":$lat,"lng":$lng,"month":$month,"method":"${method.name}","fajr":${(times.fajr ?: -1L) / 60000.0},"sunrise":${(times.sunrise ?: -1L) / 60000.0},"dhuhr":${(times.dhuhr ?: -1L) / 60000.0},"asr":${(times.asr ?: -1L) / 60000.0},"maghrib":${(times.maghrib ?: -1L) / 60000.0},"isha":${(times.isha ?: -1L) / 60000.0},"qibla":$qibla}""")
                     first = false

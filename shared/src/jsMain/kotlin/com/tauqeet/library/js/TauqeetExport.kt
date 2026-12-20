@@ -4,12 +4,10 @@
 package com.tauqeet.library
 
 import com.tauqeet.library.prayers.CalculationMethod
-import com.tauqeet.library.prayers.prayerRequest
 import kotlin.js.JsExport
 import kotlin.js.Promise
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.promise
-import kotlinx.datetime.LocalDate
 
 /**
  * Result object returned by [calculatePrayerTimes].
@@ -77,37 +75,37 @@ public fun calculatePrayerTimes(
     method: Int = 5
 ): Promise<PrayerTimesJsResult> = GlobalScope.promise {
     try {
-        val parsedDate = LocalDate.parse(isoDate)
         val calcMethod = CalculationMethod.entries.getOrNull(method)
             ?.takeIf { it != CalculationMethod.CUSTOM }
             ?: throw IllegalArgumentException(
                 "Invalid calculation method index: $method. Must be in 0..${CalculationMethod.entries.size - 2}."
             )
 
-        val result = Tauqeet(method = calcMethod).computePrayerTimes(
-            prayerRequest {
-                this.latitude = latitude
-                this.longitude = longitude
-                this.date = DateComponents(parsedDate.year, parsedDate.monthNumber, parsedDate.dayOfMonth)
-                this.timeZoneOffset = 0.0
-                calculation {
-                    this.method = calcMethod
-                }
-            }
+        val res = calculatePrayerTimes(
+            PrayerTimesOptions(
+                lat = latitude,
+                lng = longitude,
+                date = isoDate,
+                method = calcMethod.name
+            )
         )
+        if (!res.ok || res.value == null) {
+            throw IllegalArgumentException(res.error?.message ?: "Unknown error")
+        }
+        val result = res.value
 
         PrayerTimesJsResult(
-            fajr = result.fajr?.toDouble(),
-            sunrise = result.sunrise?.toDouble(),
-            dhahwaKubra = result.dhahwaKubra?.toDouble(),
-            dhuhr = result.dhuhr?.toDouble(),
-            asr = result.asr?.toDouble(),
-            maghrib = result.maghrib?.toDouble(),
-            isha = result.isha?.toDouble(),
-            status = result.status.name,
-            method = result.metadata?.method ?: calcMethod.name,
-            madhab = result.metadata?.madhab,
-            highLatitudeRule = result.metadata?.highLatitudeRule,
+            fajr = result.fajr,
+            sunrise = result.sunrise,
+            dhahwaKubra = result.dhahwaKubra,
+            dhuhr = result.dhuhr,
+            asr = result.asr,
+            maghrib = result.maghrib,
+            isha = result.isha,
+            status = result.status,
+            method = result.method,
+            madhab = result.madhab,
+            highLatitudeRule = result.highLatitudeRule,
             errorMessage = null
         )
     } catch (e: Throwable) {
@@ -140,10 +138,10 @@ public fun calculatePrayerTimes(
  */
 @JsExport
 public fun qiblaBearing(lat: Double, lng: Double): QiblaJsResult {
-    return try {
-        val bearing = Tauqeet().qiblaBearing(lat, lng)
-        QiblaJsResult(bearing = bearing, status = "SUCCESS", errorMessage = null)
-    } catch (e: Throwable) {
-        QiblaJsResult(bearing = null, status = "ERROR", errorMessage = e.message ?: "Unknown error")
+    val res = qiblaDirection(QiblaOptions(lat = lat, lng = lng))
+    return if (res.ok && res.value != null) {
+        QiblaJsResult(bearing = res.value.bearing, status = "SUCCESS", errorMessage = null)
+    } else {
+        QiblaJsResult(bearing = null, status = "ERROR", errorMessage = res.error?.message ?: "Unknown error")
     }
 }

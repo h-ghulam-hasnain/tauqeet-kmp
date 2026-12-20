@@ -2,16 +2,6 @@ package com.tauqeet.library.prayers
 
 import com.tauqeet.library.toTimeString
 import com.tauqeet.library.toTimeStringShort
-import kotlinx.serialization.Serializable
-
-@Serializable
-public data class NextPrayerInfo(
-    public val name: String,
-    public val timestampMs: Long,
-    public val timeRemainingMs: Long,
-    public val minutesUntil: Long,
-    public val formattedRemaining: String
-)
 
 /**
  * Formats a prayer time (in ms since midnight) into a time string.
@@ -32,14 +22,23 @@ public fun Long.formatTime(pattern: String = "HH:mm"): String {
         "hh:mm:ss a" -> "${pad(hours12)}:${pad(minutes)}:${pad(seconds)} $ampm"
         "24h", "hh:mm" -> "${pad(hours24)}:${pad(minutes)}"
         "hh:mm:ss" -> "${pad(hours24)}:${pad(minutes)}:${pad(seconds)}"
+        "hh:mm:ss.sss" -> {
+            val millis = ((this % 1000) + 1000) % 1000
+            "${pad(hours24)}:${pad(minutes)}:${pad(seconds)}.${millis.toString().padStart(3, '0')}"
+        }
         else -> "${pad(hours24)}:${pad(minutes)}"
     }
 }
 
 /**
+ * Formats a prayer time (in ms since midnight) into a time string.
+ */
+public fun Double.formatTime(pattern: String = "HH:mm:ss.SSS"): String = toLong().formatTime(pattern)
+
+/**
  * Formats all calculated prayer times in [PrayerTimesResult] into a map of prayer name -> formatted string.
  */
-public fun PrayerTimesResult.format(pattern: String = "HH:mm"): Map<String, String?> {
+internal fun PrayerTimesResult.format(pattern: String = "HH:mm"): Map<String, String?> {
     return mapOf(
         "fajr" to fajr?.formatTime(pattern),
         "sunrise" to sunrise?.formatTime(pattern),
@@ -49,64 +48,4 @@ public fun PrayerTimesResult.format(pattern: String = "HH:mm"): Map<String, Stri
         "maghrib" to maghrib?.formatTime(pattern),
         "isha" to isha?.formatTime(pattern)
     )
-}
-
-/**
- * Identifies the upcoming next prayer from a [PrayerTimesResult] given [nowMs] (ms since midnight).
- */
-public fun PrayerTimesResult.getNextPrayer(nowMs: Long): NextPrayerInfo? {
-    val msInDay = 86400000L
-    val normalizedNow = ((nowMs % msInDay) + msInDay) % msInDay
-
-    val prayers = listOf(
-        "fajr" to fajr,
-        "sunrise" to sunrise,
-        "dhuhr" to dhuhr,
-        "asr" to asr,
-        "maghrib" to maghrib,
-        "isha" to isha
-    )
-
-    for ((name, timeMs) in prayers) {
-        if (timeMs != null && timeMs > normalizedNow) {
-            val remainingMs = timeMs - normalizedNow
-            val minutesUntil = remainingMs / 60000L
-            val hoursUntil = minutesUntil / 60L
-            val minsRem = minutesUntil % 60L
-            val formattedRemaining = "${hoursUntil}h ${minsRem}m"
-
-            return NextPrayerInfo(
-                name = name,
-                timestampMs = timeMs,
-                timeRemainingMs = remainingMs,
-                minutesUntil = minutesUntil,
-                formattedRemaining = formattedRemaining
-            )
-        }
-    }
-
-    // If past Isha, next prayer is Fajr tomorrow
-    if (fajr != null) {
-        val remainingMs = (msInDay - normalizedNow) + fajr
-        val minutesUntil = remainingMs / 60000L
-        val hoursUntil = minutesUntil / 60L
-        val minsRem = minutesUntil % 60L
-
-        return NextPrayerInfo(
-            name = "fajr",
-            timestampMs = fajr,
-            timeRemainingMs = remainingMs,
-            minutesUntil = minutesUntil,
-            formattedRemaining = "${hoursUntil}h ${minsRem}m"
-        )
-    }
-
-    return null
-}
-
-/**
- * Calculates remaining time until the next prayer.
- */
-public fun PrayerTimesResult.getTimeRemaining(nowMs: Long): NextPrayerInfo? {
-    return getNextPrayer(nowMs)
 }

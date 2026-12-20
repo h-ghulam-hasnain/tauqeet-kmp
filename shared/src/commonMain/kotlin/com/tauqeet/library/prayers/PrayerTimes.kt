@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
 
 /** Calculation metadata attached to every [PrayerTimesResult]: the method, madhab, high-latitude rule, and polar-condition flags used for a given computation. */
 @Serializable
-public data class PrayerTimesMetadata(
+internal data class PrayerTimesMetadata(
     public val method: String,
     public val madhab: String,
     public val highLatitudeRule: String,
@@ -21,7 +21,7 @@ public data class PrayerTimesMetadata(
 )
 
 @Serializable
-public enum class PrayerStatus {
+internal enum class PrayerStatus {
     SUCCESS,
     CONTINUOUS_TWILIGHT,
     POLAR_DAY,
@@ -32,7 +32,7 @@ public enum class PrayerStatus {
 
 /** Per-event astronomical diagnostic data for a twilight prayer (Fajr or Isha): solver status, solar declination, equation of time, zenith angle, and iteration count. */
 @Serializable
-public data class TwilightMetadata(
+internal data class TwilightMetadata(
     public val status: PrayerStatus,
     public val DEC_deg: Double?,
     public val EOT_min: Double?,
@@ -42,7 +42,7 @@ public data class TwilightMetadata(
 
 /** Per-event astronomical diagnostic data for Sunrise or Sunset/Maghrib: solver status, declination, equation of time, horizontal parallax, semi-diameter, atmospheric refraction, observer elevation, and iteration count. */
 @Serializable
-public data class SunriseSunsetMetadata(
+internal data class SunriseSunsetMetadata(
     public val status: PrayerStatus,
     public val DEC_deg: Double?,
     public val EOT_min: Double?,
@@ -55,7 +55,7 @@ public data class SunriseSunsetMetadata(
 
 /** Diagnostic data for Dhahwa Kubra (the midpoint between Fajr and Maghrib): solver status and the two source times used to compute the midpoint. */
 @Serializable
-public data class DhahwaKubraMetadata(
+internal data class DhahwaKubraMetadata(
     public val status: PrayerStatus,
     public val fajrTimeHr: Double?,
     public val maghribTimeHr: Double?
@@ -63,7 +63,7 @@ public data class DhahwaKubraMetadata(
 
 /** Diagnostic data for Dhuhr (solar transit): solver status, equation of time in minutes, and iteration count. */
 @Serializable
-public data class DhuhrMetadata(
+internal data class DhuhrMetadata(
     public val status: PrayerStatus,
     public val EOT_min: Double,
     public val iterations: Int
@@ -71,7 +71,7 @@ public data class DhuhrMetadata(
 
 /** Diagnostic data for Asr: solver status, solar declination at Dhuhr and Asr, equation of time, semi-diameters, atmospheric refractions, shadow-angle, and iteration count. */
 @Serializable
-public data class AsrMetadata(
+internal data class AsrMetadata(
     public val status: PrayerStatus,
     public val DEC_of_Dhuhr_deg: Double?,
     public val DEC_of_Asr_deg: Double?,
@@ -86,7 +86,7 @@ public data class AsrMetadata(
 
 /** Container holding per-prayer [TwilightMetadata], [SunriseSunsetMetadata], [DhahwaKubraMetadata], [DhuhrMetadata], and [AsrMetadata] diagnostic records for a single computation. Only populated when `includeAdvancedMetadata = true`. */
 @Serializable
-public data class AstronomicalMetadata(
+internal data class AstronomicalMetadata(
     public val fajr: TwilightMetadata?,
     public val sunrise: SunriseSunsetMetadata?,
     public val dhahwaKubra: DhahwaKubraMetadata?,
@@ -123,7 +123,7 @@ public data class AstronomicalMetadata(
  * @property isHighLatitudeFallback  `true` when at least one prayer used a high-latitude estimation rule.
  */
 @Serializable
-public data class PrayerTimesResult(
+internal data class PrayerTimesResult(
     public val fajr: Long?,
     public val sunrise: Long?,
     public val dhahwaKubra: Long?,
@@ -196,11 +196,11 @@ public data class PrayerTimesResult(
 }
 
 @Serializable
-public enum class SolverKind { NORMAL, HIGH_LATITUDE, POLAR_DAY, POLAR_NIGHT }
+internal enum class SolverKind { NORMAL, HIGH_LATITUDE, POLAR_DAY, POLAR_NIGHT }
 
 /** Records which internal solver branch was chosen for a computation and which high-latitude rule (if any) was applied. Attached to every [PrayerTimesResult.resolutionInfo]. */
 @Serializable
-public data class ResolutionInfo(
+internal data class ResolutionInfo(
     public val solver: SolverKind,
     public val ruleApplied: HighLatitudeRule? = null
 )
@@ -252,7 +252,7 @@ private fun resolveSolver(
  * @throws TauqeetException if any parameter is outside its valid range.
  */
 @Throws(TauqeetException::class)
-public fun computePrayerTimes(
+internal fun computePrayerTimes(
     lat: Double,
     lng: Double,
     jd: Double,
@@ -294,7 +294,7 @@ public fun computePrayerTimes(
  * @throws TauqeetException if any parameter is outside its valid range.
  */
 @Throws(TauqeetException::class)
-public fun computePrayerTimes(
+internal fun computePrayerTimes(
     lat: Double,
     lng: Double,
     jd: Double,
@@ -548,7 +548,7 @@ public fun computePrayerTimes(
 }
 
 /** All seven prayer times from a [PrayerTimesResult] formatted as ISO 8601 time strings (`HH:mm:ss`). Obtain via [PrayerTimesResult.toISOTimes]. */
-public data class PrayerTimesISO(
+internal data class PrayerTimesISO(
     public val fajr: String,
     public val sunrise: String,
     public val dhahwaKubra: String,
@@ -574,7 +574,7 @@ public data class PrayerTimesISO(
  * @return [PrayerTimesISO] with all seven prayer times as `HH:mm:ss` strings,
  *         or `"Invalid Date"` for any `null` field.
  */
-public fun PrayerTimesResult.toISOTimes(): PrayerTimesISO {
+internal fun PrayerTimesResult.toISOTimes(): PrayerTimesISO {
     return PrayerTimesISO(
         fajr = this.fajr?.toISOTimeString() ?: "Invalid Date",
         sunrise = this.sunrise?.toISOTimeString() ?: "Invalid Date",

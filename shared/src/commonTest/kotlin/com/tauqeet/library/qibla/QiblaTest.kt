@@ -5,7 +5,8 @@ import kotlin.test.assertTrue
 import kotlin.test.assertNotNull
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import com.tauqeet.library.qibla.bearingToMecca
+import com.tauqeet.library.QiblaOptions
+import com.tauqeet.library.qiblaDirection
 import com.tauqeet.library.qibla.tauqeetQibla
 
 class QiblaTest {

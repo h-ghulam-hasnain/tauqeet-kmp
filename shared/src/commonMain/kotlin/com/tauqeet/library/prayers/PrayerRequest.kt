@@ -35,7 +35,7 @@ public enum class RoundingStrategy {
  * @property customMethodParams  When non-null, overrides [method]'s angles/intervals entirely. Default: null.
  * @property roundingStrategy    Rounding convention applied to millisecond results. Default: [RoundingStrategy.FIQH_IHTIYAT].
  */
-public data class PrayerCalculationParameters(
+internal data class PrayerCalculationParameters(
     public val method: CalculationMethod = CalculationMethod.KARACHI,
     public val madhab: Madhab = Madhab.HANAFI,
     public val highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT,
@@ -67,7 +67,7 @@ public data class PrayerCalculationParameters(
  * @property includeAdvancedMetadata  When `true`, the result includes per-prayer VSOP87 diagnostics.
  */
 @ConsistentCopyVisibility
-public data class PrayerRequest internal constructor(
+internal data class PrayerRequest internal constructor(
     public val latitude: Double,
     public val longitude: Double,
     public val date: DateComponents,
@@ -100,7 +100,7 @@ public data class PrayerRequest internal constructor(
  * @throws [com.tauqeet.library.TauqeetException] if any value set inside the builder is out of range.
  */
 @Throws(TauqeetException::class)
-public inline fun prayerRequest(builder: PrayerRequestBuilder.() -> Unit): PrayerRequest =
+internal inline fun prayerRequest(builder: PrayerRequestBuilder.() -> Unit): PrayerRequest =
     PrayerRequestBuilder().apply(builder).build()
 
 /**
@@ -116,7 +116,7 @@ public inline fun prayerRequest(builder: PrayerRequestBuilder.() -> Unit): Praye
  * @property calculation           Nested builder for calculation parameters. Default: KARACHI/HANAFI/MIDDLE_OF_NIGHT.
  * @property includeAdvancedMetadata  When `true`, the result includes per-prayer VSOP87 diagnostics. Default: false.
  */
-public class PrayerRequestBuilder {
+internal class PrayerRequestBuilder {
     public var latitude: Double = Double.NaN
     public var longitude: Double = Double.NaN
     public var date: DateComponents = DateComponents(1970, 1, 1)
@@ -171,7 +171,7 @@ public class PrayerRequestBuilder {
  * @property customMethodParams  Fully custom angle/interval override. When non-null, [method] angles are ignored. Default: null.
  * @property roundingStrategy    Rounding convention. Default: [RoundingStrategy.FIQH_IHTIYAT].
  */
-public class PrayerCalculationParametersBuilder {
+internal class PrayerCalculationParametersBuilder {
     public var method: CalculationMethod = CalculationMethod.KARACHI
     public var madhab: Madhab = Madhab.HANAFI
     public var highLatitudeRule: HighLatitudeRule = HighLatitudeRule.MIDDLE_OF_NIGHT
